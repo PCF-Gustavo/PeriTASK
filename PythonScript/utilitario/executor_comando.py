@@ -12,7 +12,7 @@ def carregar_catalogo_de_comandos():
         return json.load(f)
 
 
-def processar_payload(arquivos, payload_base64_from_ui, pasta_saida):
+def processar_payload(entrada, payload_base64_from_ui, pasta_saida):
     # -------------------------
     # parse do JSON
     # -------------------------
@@ -71,7 +71,7 @@ def processar_payload(arquivos, payload_base64_from_ui, pasta_saida):
     # routing dinâmico
     # -------------------------
     emitir_evento_pytest(f"ROTA:{comando_id}")
-    executar_comando(arquivos, comando_id, controls, pasta_saida)
+    executar_comando(entrada, comando_id, controls, pasta_saida)
     
 def formatar_valor_control_para_screentip(valor):
     if isinstance(valor, bool):

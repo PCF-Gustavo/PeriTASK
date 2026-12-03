@@ -1205,10 +1205,10 @@ def _processar_imagem(caminho_imagem: str, pasta_saida: str, controls: Dict[str,
 # Entrada PeriTASK
 # ============================================================
 
-def executar(arquivos, controls, pasta_saida):
+def executar(entrada, controls, pasta_saida):
     if controls is None:
         controls = {}
-    imagens = selecionar_arquivos(arquivos, "imagem")
+    imagens = selecionar_arquivos(entrada, "imagem")
     imagens = filtrar_arquivos(imagens, prefixo=PREFIXO_SAIDA, extensao=EXTENSAO_SAIDA)
     if not imagens:
         _status("Nenhuma imagem compatível foi selecionada.")

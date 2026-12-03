@@ -21,7 +21,7 @@ def obter_funcao_comando(comando_id):
     if funcao is None:
         raise NotImplementedError(
             f"O arquivo comandos/{comando_id}.py precisa definir "
-            f"a função executar(arquivos, controls, pasta_saida)"
+            f"a função executar(entrada, controls, pasta_saida)"
         )
 
     if not callable(funcao):
@@ -32,10 +32,10 @@ def obter_funcao_comando(comando_id):
     return funcao
 
 
-def executar_comando(arquivos, comando_id, controls, pasta_saida):
+def executar_comando(entrada, comando_id, controls, pasta_saida):
     """
     Executa dinamicamente um comando pelo ID recebido da UI.
     """
 
     funcao = obter_funcao_comando(comando_id)
-    return funcao(arquivos, controls, pasta_saida)
+    return funcao(entrada, controls, pasta_saida)

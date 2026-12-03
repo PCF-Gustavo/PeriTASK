@@ -67,8 +67,8 @@ def extrair_audio_pyav(arquivo, sample_rate):
     return audio
 
 
-def executar(arquivos, controls, pasta_saida):
-    arquivos_audios_e_videos = selecionar_arquivos(arquivos, ["audio", "video"])
+def executar(entrada, controls, pasta_saida):
+    arquivos_audios_e_videos = selecionar_arquivos(entrada, ["audio", "video"])
 
     escala_y = controls.get("escala_y") or "linear"
 

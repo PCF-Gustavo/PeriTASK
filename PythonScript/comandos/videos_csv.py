@@ -227,8 +227,8 @@ def gerar_tabela_completa(arquivos_videos, pasta_saida):
     replace_com_incremento(caminho_tmp, caminho_saida)
 
 
-def executar(arquivos, controls, pasta_saida):
-    arquivos_videos = selecionar_arquivos(arquivos, "video")
+def executar(entrada, controls, pasta_saida):
+    arquivos_videos = selecionar_arquivos(entrada, "video")
 
     tipo_tabela = str(controls.get("tipo_tabela"))
 

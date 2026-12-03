@@ -21,6 +21,7 @@ from utilitario.outros import (
     filtrar_arquivos,
     replace_com_incremento,
     selecionar_arquivos,
+    ler_imagem_bgr
 )
 
 # ============================================================
@@ -1091,13 +1092,15 @@ def _processar_imagem(
     nome_base = Path(caminho_imagem).stem
 
     _status_etapa(1, 15, f"{Path(caminho_imagem).name}: lendo imagem de entrada.")
-    imagem_bgr = cv2.imread(
-        caminho_imagem,
-        cv2.IMREAD_COLOR,
-    )
 
-    if imagem_bgr is None:
-        raise RuntimeError("Imagem não pôde ser lida pelo OpenCV.")
+    imagem_bgr = ler_imagem_bgr(caminho_imagem)
+    # imagem_bgr = cv2.imread(
+    #     caminho_imagem,
+    #     cv2.IMREAD_COLOR,
+    # )
+
+    # if imagem_bgr is None:
+    #     raise RuntimeError("Imagem não pôde ser lida pelo OpenCV.")
 
     resultado, info = _copy_move_pca_original_otimizado(
         imagem_bgr=imagem_bgr,
@@ -1149,7 +1152,7 @@ def _processar_imagem(
 # Entrada PeriTASK
 # ============================================================
 
-def executar(arquivos, controls, pasta_saida):
+def executar(entrada, controls, pasta_saida):
     """
     Função obrigatória para comandos do PeriTASK.
 
@@ -1182,7 +1185,7 @@ def executar(arquivos, controls, pasta_saida):
         controls = {}
 
     arquivos_imagens = selecionar_arquivos(
-        arquivos,
+        entrada,
         "imagem",
     )
 
@@ -1274,7 +1277,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     executar(
-        arquivos=args.imagens,
+        entrada=args.imagens,
         controls={
             "nComp": args.nComp,
             "Q": args.Q,

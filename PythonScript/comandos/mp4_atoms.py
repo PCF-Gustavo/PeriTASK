@@ -657,15 +657,15 @@ def processar_arquivo_mp4(arquivo, pasta_saida, grau_hierarquia=0):
 # Entrada PeriTASK
 # ============================================================
 
-def executar(arquivos, controls, pasta_saida):
+def executar(entrada, controls, pasta_saida):
     """
     Entrada padrão do PeriTASK:
-    executar(arquivos, controls, pasta_saida)
+    executar(entrada, controls, pasta_saida)
     """
 
     grau_hierarquia = obter_grau_hierarquia(controls)
 
-    arquivos_video_mp4 = selecionar_arquivos(arquivos, "video_mp4")
+    arquivos_video_mp4 = selecionar_arquivos(entrada, "video_mp4")
 
     if not arquivos_video_mp4:
         print(

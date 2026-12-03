@@ -813,13 +813,13 @@ def gerar_relatorio(registros, arquivos_sem_json, pasta_saida):
 # Entrada PeriTASK
 # ============================================================
 
-def executar(arquivos, controls, pasta_saida):
+def executar(entrada, controls, pasta_saida):
     """
     Entrada padrão do PeriTASK:
-    executar(arquivos, controls, pasta_saida)
+    executar(entrada, controls, pasta_saida)
     """
 
-    arquivos_imagem_png = selecionar_arquivos(arquivos, "imagem_png")
+    arquivos_imagem_png = selecionar_arquivos(entrada, "imagem_png")
 
     if not arquivos_imagem_png:
         print(

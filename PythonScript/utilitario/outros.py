@@ -2,11 +2,13 @@
 import hashlib
 from pathlib import Path
 
-def coletar_arquivos_e_pasta_saida(itens):
-    arquivos = set()
-    pastas_selecionadas = []
+def coletar_arquivos_e_pastas(itens_selecionados):
+    itens_selecionados = list(itens_selecionados)
 
-    for item in itens:
+    arquivos = set()
+    pastas = []
+
+    for item in itens_selecionados:
         if not item:
             continue
 
@@ -22,8 +24,10 @@ def coletar_arquivos_e_pasta_saida(itens):
             continue
 
         if os.path.isdir(caminho):
-            pastas_selecionadas.append(caminho)
+            # Registra somente as pastas selecionadas diretamente.
+            pastas.append(caminho)
 
+            # Coleta recursivamente os arquivos existentes.
             for raiz, _, nomes in os.walk(
                 caminho,
                 followlinks=False,
@@ -31,6 +35,7 @@ def coletar_arquivos_e_pasta_saida(itens):
             ):
                 for nome in nomes:
                     arquivo = os.path.join(raiz, nome)
+
                     if os.path.isfile(arquivo):
                         arquivos.add(arquivo)
 
@@ -38,22 +43,38 @@ def coletar_arquivos_e_pasta_saida(itens):
             arquivos.add(caminho)
 
     arquivos = sorted(arquivos)
+    pastas = sorted(set(pastas))
 
-    if not arquivos:
-        return [], None
+    # ========================================================
+    # DEFINE A PASTA DE SAÍDA
+    # ========================================================
 
-    if len(pastas_selecionadas) == 1 and len(itens) == 1:
-        return arquivos, os.path.dirname(pastas_selecionadas[0])
+    pasta_saida = None
 
-    try:
-        pasta = os.path.commonpath(arquivos)
-    except ValueError:
-        return arquivos, None
+    # Uma única pasta selecionada, mesmo que esteja vazia.
+    if len(pastas) == 1:
+        pasta_saida = os.path.dirname(pastas[0])
 
-    if not os.path.isdir(pasta):
-        pasta = os.path.dirname(pasta)
+    # Duas ou mais pastas selecionadas.
+    elif len(pastas) > 1:
+        try:
+            pasta_saida = os.path.commonpath(pastas)
+        except ValueError:
+            # Por exemplo, pastas localizadas em unidades diferentes.
+            pasta_saida = os.path.dirname(pastas[0])
 
-    return arquivos, pasta
+    # Nenhuma pasta selecionada, mas existem arquivos.
+    elif arquivos:
+        try:
+            pasta_saida = os.path.commonpath(arquivos)
+        except ValueError:
+            pasta_saida = os.path.dirname(arquivos[0])
+
+        # Se o caminho comum for um arquivo, usa sua pasta.
+        if os.path.isfile(pasta_saida):
+            pasta_saida = os.path.dirname(pasta_saida)
+
+    return arquivos, pastas, pasta_saida
 
 
 def calcular_sha256(caminho):
@@ -80,26 +101,6 @@ def replace_com_incremento(caminho_tmp, caminho_saida):
             except PermissionError:
                 contador += 1
 
-
-EXTENSOES_POR_TIPO = {
-    "video": {
-        ".avi", ".mp4", ".mkv", ".mov", ".wmv", ".flv",
-        ".mpeg", ".mpg", ".webm", ".dav", ".m4v",
-        ".3gp", ".ts", ".vob"
-    },
-    "audio": {
-        ".mp3", ".wav", ".aac", ".m4a", ".flac", ".ogg",
-        ".wma", ".opus", ".amr", ".aiff", ".aif", ".mka",
-        ".ac3"
-    },
-    "imagem": {
-        ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif",
-        ".tiff", ".webp", ".heic", ".heif"
-    }
-}
-from pathlib import Path
-
-
 EXTENSOES = {
     "video": {
         ".avi", ".mp4", ".mkv", ".mov", ".wmv", ".flv",
@@ -123,11 +124,14 @@ EXTENSOES = {
 }
 
 
-def selecionar_arquivos(arquivos, tipos):
+def selecionar_arquivos(entrada, tipos = None):
+    if tipos is None:
+        return [entry for entry in entrada if Path(entry).is_file()]
+
     if isinstance(tipos, str):
         tipos = [tipos]
     extensoes = set().union(*(EXTENSOES.get(tipo.lower(), set()) for tipo in tipos))
-    return [arq for arq in arquivos if Path(arq).suffix.lower() in extensoes]
+    return [entry for entry in entrada if Path(entry).suffix.lower() in extensoes]
 
 def filtrar_arquivos(
     arquivos,
@@ -180,3 +184,56 @@ def filtrar_arquivos(
         resultado.append(arq)
 
     return resultado
+
+def ler_imagem_bgr(caminho_imagem: str):
+    import cv2
+    import numpy as np
+
+    caminho = Path(caminho_imagem)
+
+    if not caminho.exists():
+        raise FileNotFoundError(
+            f"Arquivo de imagem não encontrado: {caminho}"
+        )
+
+    if not caminho.is_file():
+        raise IsADirectoryError(
+            f"O caminho informado não corresponde a um arquivo: {caminho}"
+        )
+
+    try:
+        dados_imagem = np.fromfile(
+            str(caminho),
+            dtype=np.uint8,
+        )
+    except PermissionError as exc:
+        raise PermissionError(
+            f"Sem permissão para acessar a imagem: {caminho}"
+        ) from exc
+    except OSError as exc:
+        raise RuntimeError(
+            f"Não foi possível acessar o arquivo de imagem: {caminho}"
+        ) from exc
+
+    if dados_imagem.size == 0:
+        raise RuntimeError(
+            f"O arquivo de imagem está vazio: {caminho}"
+        )
+
+    try:
+        imagem_bgr = cv2.imdecode(
+            dados_imagem,
+            cv2.IMREAD_COLOR,
+        )
+    except cv2.error as exc:
+        raise RuntimeError(
+            f"O OpenCV não conseguiu decodificar a imagem: {caminho}"
+        ) from exc
+
+    if imagem_bgr is None:
+        raise RuntimeError(
+            f"O arquivo foi lido, mas não foi reconhecido como uma "
+            f"imagem válida pelo OpenCV: {caminho}"
+        )
+
+    return imagem_bgr

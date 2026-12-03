@@ -365,10 +365,10 @@ def _processar_imagem(
 # Entrada PeriTASK
 # ============================================================
 
-def executar(arquivos, controls, pasta_saida):
+def executar(entrada, controls, pasta_saida):
     """
     Função obrigatória para comandos PeriTASK:
-    executar(arquivos, controls, pasta_saida)
+    executar(entrada, controls, pasta_saida)
     """
     _progress(0)
 
@@ -376,7 +376,7 @@ def executar(arquivos, controls, pasta_saida):
         if controls is None:
             controls = {}
 
-        imagens = selecionar_arquivos(arquivos, "imagem")
+        imagens = selecionar_arquivos(entrada, "imagem")
 
         if not imagens:
             _status("Nenhuma imagem compatível foi selecionada.")
