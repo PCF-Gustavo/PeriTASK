@@ -15,7 +15,7 @@ def executar(entrada, controls, pasta_saida):
 
     with open(caminho_tmp, "w", encoding="utf-8") as f:
         for i, arquivo in enumerate(entrada, start=1):
-            f.write(arquivo + "\n")
+            f.write(str(arquivo) + "\n")
 
             progresso = int((i / total) * 100)
             if progresso != ultimo_progresso:

@@ -16,7 +16,6 @@ namespace UserInterface
             if (!janela_principal.ValidarItensSelecionados(itens_selecionados))
                 return;
 
-
             InitializeComponent();
             ConfigurarComboBox();
         }
@@ -57,7 +56,7 @@ namespace UserInterface
 
         private void ConfigurarComboBox()
         {
-            ComboBoxOptionsUI.Configurar(ComboBox1);
+            ComboBoxOptionsUI.Configurar(ComboBox1, itens_selecionados);
         }
 
         private void RenderUI(ComboBoxOption option)

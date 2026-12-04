@@ -13,6 +13,13 @@
     <Content Include="..\Compartilhado\catalogo_de_comandos.json" Link="Compartilhado\catalogo_de_comandos.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="..\Compartilhado\tipos_entrada.json" Link="Compartilhado\tipos_entrada.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Compartilhado\" />
   </ItemGroup>
 
 </Project>

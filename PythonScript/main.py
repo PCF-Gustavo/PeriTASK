@@ -16,6 +16,7 @@ def main():
         pasta_saida = Path(r"C:\Users\gustavo.gvs\Desktop\teste_PeriTASK")
         # pasta_saida = Path(r"C:\Users\gustavo.gvs\OneDrive - Polícia Federal\PCF Gustavo")
         arquivos = list(Path(pasta_saida).rglob("*"))
+        # payload_debug = {"comando_id": "lista_caminhos_txt"}
         # payload_debug = {"comando_id": "videos_csv","controls": {"tipo_tabela": "completa"}}
         # payload_debug = {"comando_id": "espectrograma","controls": {"escala_y": "logaritmica"}}
         # payload_debug = {"comando_id": "espectrograma","controls": {"escala_y": "linear"}}

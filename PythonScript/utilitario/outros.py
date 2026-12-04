@@ -1,6 +1,14 @@
 ﻿import os
 import hashlib
 from pathlib import Path
+from utilitario.caminhos import carregar_json_compartilhado
+
+tipos_entrada = carregar_json_compartilhado("tipos_entrada.json")
+EXTENSOES = {
+    tipo: set(extensoes)
+    for tipo, extensoes
+    in tipos_entrada["extension_types"].items()
+}
 
 def coletar_arquivos_e_pastas(itens_selecionados):
     itens_selecionados = list(itens_selecionados)
@@ -100,29 +108,6 @@ def replace_com_incremento(caminho_tmp, caminho_saida):
                 return novo_caminho
             except PermissionError:
                 contador += 1
-
-EXTENSOES = {
-    "video": {
-        ".avi", ".mp4", ".mkv", ".mov", ".wmv", ".flv",
-        ".mpeg", ".mpg", ".webm", ".dav", ".m4v",
-        ".3gp", ".ts", ".vob"
-    },
-    "video_mp4": {
-        ".mp4",  ".mov", ".m4v", ".3gp"
-    },
-    "audio": {
-        ".mp3", ".wav", ".aac", ".m4a", ".flac", ".ogg",
-        ".wma", ".opus", ".amr", ".aiff", ".aif", ".ac3"
-    },
-    "imagem": {
-        ".jpg", ".jpeg", ".png", ".bmp", ".gif",
-        ".tif", ".tiff", ".webp", ".heic", ".heif"
-    },
-    "imagem_png": {
-        ".png"
-    }
-}
-
 
 def selecionar_arquivos(entrada, tipos = None):
     if tipos is None:

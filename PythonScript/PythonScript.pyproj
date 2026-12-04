@@ -77,6 +77,9 @@
     <Content Include="..\Compartilhado\catalogo_de_comandos.json">
       <Link>catalogo_de_comandos.json</Link>
     </Content>
+    <Content Include="..\Compartilhado\tipos_entrada.json">
+      <Link>tipos_entrada.json</Link>
+    </Content>
     <Content Include="pytest.ini" />
     <Content Include="pytest\recursos\audios\6 - Anexo do Ofício 7251-FNDE.mp3" />
     <Content Include="pytest\recursos\imagens\dataset_example_blur.png" />

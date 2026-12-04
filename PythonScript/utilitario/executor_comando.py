@@ -1,16 +1,9 @@
 ﻿import json
-from utilitario.caminhos import obter_pasta_raiz
 from utilitario.benchmark import emitir_evento_pytest
+from utilitario.caminhos import carregar_json_compartilhado
 import base64
 import binascii
 from comandos import executar_comando
-
-catalogo_de_comandos_path = obter_pasta_raiz() / "Compartilhado" / "catalogo_de_comandos.json"
-
-def carregar_catalogo_de_comandos():
-    with open(catalogo_de_comandos_path, encoding="utf-8-sig") as f:
-        return json.load(f)
-
 
 def processar_payload(entrada, payload_base64_from_ui, pasta_saida):
     # -------------------------
@@ -22,7 +15,8 @@ def processar_payload(entrada, payload_base64_from_ui, pasta_saida):
     except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError):
         raise ValueError("UI payload inválido (Base64 ou JSON corrompido)")
 
-    catalogo_de_comandos = carregar_catalogo_de_comandos()
+    catalogo_de_comandos = carregar_json_compartilhado("catalogo_de_comandos.json")
+    
 
     # -------------------------
     # extrai dados
